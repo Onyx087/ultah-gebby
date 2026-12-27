@@ -1,0 +1,102 @@
+@import "tailwindcss";
+
+@theme {
+  --font-display: "Barlow Condensed", sans-serif;
+  --font-body: "Plus Jakarta Sans", sans-serif;
+  --font-mono: "IBM Plex Mono", monospace;
+
+  --color-paper: #F5F3EE;
+  --color-surface: #ECE9E1;
+  --color-ink: #141413;
+  --color-muted: #5A574F;
+  --color-line: #CFCAC0;
+  --color-danger: #D12C26;
+  --color-accent: var(--accent);
+  --color-accent-secondary: var(--accent-secondary);
+  --color-accent-contrast: var(--accent-contrast);
+}
+
+:root {
+  --accent: #009E96;
+  --accent-secondary: #4A5568;
+  --accent-contrast: #F5F3EE;
+}
+
+html[data-theme="gr63"] {
+  --accent: #009E96;
+  --accent-secondary: #4A5568;
+  --accent-contrast: #F5F3EE;
+}
+
+html[data-theme="op81"] {
+  --accent: #E66F00;
+  --accent-secondary: #1B2432;
+  --accent-contrast: #F5F3EE;
+}
+
+html {
+  scroll-behavior: smooth;
+}
+
+body {
+  background-color: #F5F3EE;
+  color: #141413;
+  font-family: var(--font-body);
+  -webkit-font-smoothing: antialiased;
+  overflow-x: hidden;
+  background-image: radial-gradient(rgba(20, 20, 19, 0.05) 0.75px, transparent 0.75px);
+  background-size: 20px 20px;
+}
+
+.blueprint-grid {
+  background-color: #F5F3EE;
+  background-image:
+    linear-gradient(to right, rgba(20, 20, 19, 0.06) 1px, transparent 1px),
+    linear-gradient(to bottom, rgba(20, 20, 19, 0.06) 1px, transparent 1px);
+  background-size: 24px 24px;
+}
+
+.flame {
+  transform-origin: center bottom;
+  transform-box: fill-box;
+  animation: flicker 0.9s ease-in-out infinite alternate;
+}
+
+.flame-2 {
+  animation-duration: 0.72s;
+  animation-delay: 0.15s;
+}
+
+.flame-3 {
+  animation-duration: 1.05s;
+  animation-delay: 0.3s;
+}
+
+@keyframes flicker {
+  0% { transform: scaleY(1) skewX(-2deg); }
+  100% { transform: scaleY(0.88) skewX(3deg); }
+}
+
+.smoke-anim {
+  animation: riseSmoke 2.2s ease-out forwards;
+}
+
+@keyframes riseSmoke {
+  0% { opacity: 0.85; transform: translateY(4px); }
+  100% { opacity: 0; transform: translateY(-16px); }
+}
+
+.eq-playing span {
+  background-color: var(--accent);
+  animation: eqBar 0.7s ease-in-out infinite alternate;
+}
+
+.eq-playing span:nth-child(2) { animation-delay: 0.14s; }
+.eq-playing span:nth-child(3) { animation-delay: 0.28s; }
+.eq-playing span:nth-child(4) { animation-delay: 0.1s; }
+.eq-playing span:nth-child(5) { animation-delay: 0.22s; }
+
+@keyframes eqBar {
+  0% { height: 4px; }
+  100% { height: 16px; }
+}
